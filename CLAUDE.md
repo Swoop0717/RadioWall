@@ -26,6 +26,7 @@ Everything lives in [linux/](linux/) — Python 3.10, runs as a systemd service
 `192.168.0.5` (user `orangepi`, key SSH, passwordless sudo). Display:
 3.12" 256×64 **SSD1322** OLED (`RADIOWALL_DISPLAY=ssd1322`). Inputs: EC11
 rotary encoder on GPIO, 55" IR touch frame as USB HID (`/dev/input/eventN`).
+  Ghost-touch filter (2026-07-19, `input/touch.py`): taps travelling >`_MAX_TAP_TRAVEL` 0.04 (a forearm crossing the beam plane) or shorter than `_MIN_TAP_S` 20 ms are dropped and logged with travel/duration.
 
 - **Deploy**: rsync `linux/` to `orangepi@192.168.0.5:RadioWall/linux/`,
   `sudo systemctl restart radiowall` (check whether music is playing first —
