@@ -202,7 +202,7 @@ Three of those are easy to forget and each fails in a confusing way later:
 
 ```bash
 git clone https://github.com/Swoop0717/RadioWall.git
-cd RadioWall && git checkout linux-port && cd linux
+cd RadioWall/linux
 
 # venv with --system-site-packages so pip sees the apt-installed wheels
 python3 -m venv --system-site-packages .venv
